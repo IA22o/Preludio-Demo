@@ -1,1 +1,305 @@
 <!-- Pega aquí tu HTML -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Academia Preludio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root{--bur:#7A1A2E;--bdk:#55101f;--bhv:#8f2038;--oro:#D4AF37;--olt:#e6c84a;--bco:#FAFAFA;--ngr:#1A1A1A;--gbg:#f3eded;--gbd:#e0d0d0;--gts:#7a5a5a}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%;font-family:Inter,sans-serif;background:var(--bdk);overflow:hidden;color:var(--ngr)}
+    .app{display:flex;height:100vh;width:100vw}
+    .sb{width:268px;flex-shrink:0;background:var(--bdk);display:flex;flex-direction:column;border-right:1px solid rgba(212,175,55,.15);overflow-y:auto}
+    .sb-top{padding:22px 18px 16px;border-bottom:1px solid rgba(212,175,55,.12)}
+    .brand{display:flex;align-items:center;gap:11px;margin-bottom:14px}
+    .bi{width:44px;height:44px;background:linear-gradient(135deg,var(--oro),var(--olt));border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+    .bn{font-family:"Playfair Display",serif;font-size:18px;color:var(--bco);font-weight:700;display:block;line-height:1.1}
+    .bs{font-size:10px;color:rgba(212,175,55,.7);letter-spacing:2px;text-transform:uppercase;display:block}
+    .ost{display:flex;align-items:center;gap:8px}
+    .osp{width:8px;height:8px;background:#4ade80;border-radius:50%;position:relative;flex-shrink:0}
+    .osp::after{content:"";position:absolute;inset:-3px;border-radius:50%;background:rgba(74,222,128,.28);animation:pu 2s infinite}
+    @keyframes pu{0%,100%{transform:scale(1);opacity:.6}50%{transform:scale(1.7);opacity:0}}
+    .ost span{font-size:12px;color:rgba(255,255,255,.5)}
+    .ost strong{color:#4ade80}
+    .sb-lbl{padding:16px 18px 6px;font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(212,175,55,.5);font-weight:600}
+    .sb-btns{padding:0 10px 10px;display:flex;flex-direction:column;gap:3px}
+    .tb{display:flex;align-items:center;gap:10px;width:100%;background:transparent;border:1px solid transparent;border-radius:8px;padding:9px 12px;color:rgba(255,255,255,.65);font-size:13px;cursor:pointer;text-align:left;font-family:Inter,sans-serif;transition:all .15s}
+    .tb:hover{background:rgba(212,175,55,.1);border-color:rgba(212,175,55,.28);color:#fff}
+    .tb.on{background:rgba(212,175,55,.18);border-color:rgba(212,175,55,.45);color:#fff}
+    .ic{font-size:16px;flex-shrink:0}.lb{flex:1}.ar{font-size:11px;color:var(--oro);opacity:0;transition:opacity .15s}
+    .tb:hover .ar,.tb.on .ar{opacity:1}
+    .sb-foot{margin-top:auto;padding:12px 16px;border-top:1px solid rgba(212,175,55,.1);text-align:center;font-size:10px;color:rgba(212,175,55,.28);letter-spacing:1px}
+    .cm{flex:1;display:flex;flex-direction:column;background:var(--gbg);min-width:0}
+    .ctop{background:var(--bco);border-bottom:2px solid var(--oro);padding:13px 26px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 12px rgba(0,0,0,.06);flex-shrink:0}
+    .ctl{display:flex;align-items:center;gap:12px}
+    .cav{width:40px;height:40px;background:var(--bur);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;border:2px solid var(--oro)}
+    .cname{font-family:"Playfair Display",serif;font-size:16px;color:var(--bur);font-weight:700;display:block}
+    .cdesc{font-size:11px;color:var(--gts);display:flex;align-items:center;gap:5px}
+    .ctag{background:rgba(122,26,46,.08);border:1px solid rgba(122,26,46,.2);color:var(--bur);font-size:11px;font-weight:600;padding:4px 12px;border-radius:20px}
+    .msgs{flex:1;overflow-y:auto;padding:22px 28px;display:flex;flex-direction:column;gap:13px}
+    .msgs::-webkit-scrollbar{width:5px}
+    .msgs::-webkit-scrollbar-thumb{background:var(--gbd);border-radius:4px}
+    .mrow{display:flex;gap:10px;align-items:flex-end;max-width:72%;animation:fs .25s ease}
+    @keyframes fs{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+    .mrow.bot{margin-right:auto}.mrow.usr{flex-direction:row-reverse;margin-left:auto}
+    .mav{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;font-weight:700}
+    .mrow.bot .mav{background:var(--bur);color:var(--oro)}
+    .mrow.usr .mav{background:var(--oro);color:var(--ngr);font-size:11px}
+    .mbody{display:flex;flex-direction:column;gap:4px}
+    .mrow.usr .mbody{align-items:flex-end}
+    .bbl{padding:11px 15px;border-radius:16px;font-size:14px;line-height:1.65}
+    .mrow.bot .bbl{background:#fff;border:1px solid var(--gbd);border-bottom-left-radius:4px;color:var(--ngr);box-shadow:0 2px 8px rgba(0,0,0,.06)}
+    .mrow.usr .bbl{background:var(--bur);color:#fff;border-bottom-right-radius:4px}
+    .mrow.bot .bbl b{color:var(--bur)}.mrow.usr .bbl b{color:var(--oro)}
+    .mmeta{font-size:10px;color:var(--gts);opacity:.6;padding:0 4px}
+    .mrow.usr .mmeta{text-align:right}
+    .chrow{display:flex;flex-wrap:wrap;gap:7px;padding-left:42px}
+    .chip{background:#fff;border:1.5px solid var(--bur);color:var(--bur);padding:6px 14px;border-radius:20px;font-size:12px;font-weight:500;cursor:pointer;font-family:Inter,sans-serif;transition:background .15s,color .15s;user-select:none}
+    .chip:hover{background:var(--bur);color:#fff}
+    .tyrow{display:flex;align-items:flex-end;gap:10px}
+    .tybbl{background:#fff;border:1px solid var(--gbd);border-radius:16px;border-bottom-left-radius:4px;padding:12px 18px;display:flex;gap:5px;align-items:center;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+    .dot{width:7px;height:7px;background:var(--bur);border-radius:50%;opacity:.7;animation:bo 1.2s infinite}
+    .dot:nth-child(2){animation-delay:.18s}.dot:nth-child(3){animation-delay:.36s}
+    @keyframes bo{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-7px)}}
+    .dvdr{text-align:center;font-size:11px;color:var(--gts);display:flex;align-items:center;gap:12px}
+    .dvdr::before,.dvdr::after{content:"";flex:1;height:1px;background:var(--gbd)}
+    .iarea{background:var(--bco);border-top:1px solid var(--gbd);padding:13px 26px 15px;flex-shrink:0}
+    .irow{display:flex;gap:10px;align-items:flex-end}
+    .ibox{flex:1;border:1.5px solid var(--gbd);border-radius:12px;padding:11px 16px;font-size:14px;font-family:Inter,sans-serif;color:var(--ngr);outline:none;resize:none;background:var(--gbg);min-height:44px;max-height:120px;line-height:1.5;transition:border .2s}
+    .ibox:focus{border-color:var(--bur);background:#fff}
+    .ibox::placeholder{color:#b0a0a0}
+    .ibtn{width:44px;height:44px;background:var(--bur);border:none;border-radius:12px;color:#fff;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .2s}
+    .ibtn:hover{background:var(--bhv)}
+    .ihint{font-size:11px;color:rgba(122,90,90,.4);margin-top:6px;text-align:center}
+    .ihint em{color:var(--oro)}
+    @media(max-width:650px){.sb{display:none}.msgs{padding:14px}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <aside class="sb">
+    <div class="sb-top">
+      <div class="brand">
+        <div class="bi">&#127932;</div>
+        <div><span class="bn">Preludio</span><span class="bs">Academia Musical</span></div>
+      </div>
+      <div class="ost">
+        <div class="osp"></div>
+        <span>Armon&#237;a est&#225; <strong>online</strong></span>
+      </div>
+    </div>
+    <div class="sb-lbl">&#9833; Preguntas frecuentes</div>
+    <div class="sb-btns" id="sbbtns">
+      <button class="tb" data-q="instrumentos"><span class="ic">&#127925;</span><span class="lb">Instrumentos</span><span class="ar">&#8250;</span></button>
+      <button class="tb" data-q="precios"><span class="ic">&#128182;</span><span class="lb">Tarifas y precios</span><span class="ar">&#8250;</span></button>
+      <button class="tb" data-q="ninos"><span class="ic">&#128103;</span><span class="lb">Clases para ni&#241;os</span><span class="ar">&#8250;</span></button>
+      <button class="tb" data-q="matricula"><span class="ic">&#128203;</span><span class="lb">Matr&#237;cula</span><span class="ar">&#8250;</span></button>
+      <button class="tb" data-q="prueba"><span class="ic">&#127873;</span><span class="lb">Clase de prueba gratis</span><span class="ar">&#8250;</span></button>
+      <button class="tb" data-q="profesores"><span class="ic">&#127885;</span><span class="lb">Nuestros profesores</span><span class="ar">&#8250;</span></button>
+      <button class="tb" data-q="ubicacion"><span class="ic">&#128205;</span><span class="lb">Ubicaci&#243;n y horarios</span><span class="ar">&#8250;</span></button>
+      <button class="tb" data-q="metodologia"><span class="ic">&#127891;</span><span class="lb">M&#233;todo Berklee</span><span class="ar">&#8250;</span></button>
+      <button class="tb" data-q="adultos"><span class="ic">&#128588;</span><span class="lb">Adultos</span><span class="ar">&#8250;</span></button>
+      <button class="tb" data-q="conciertos"><span class="ic">&#127917;</span><span class="lb">Conciertos y audiciones</span><span class="ar">&#8250;</span></button>
+    </div>
+    <div class="sb-foot">&#9834; Demo IA &#8211; Academia Preludio &#9834;</div>
+  </aside>
+  <main class="cm">
+    <div class="ctop">
+      <div class="ctl">
+        <div class="cav">&#127932;</div>
+        <div>
+          <span class="cname">Armon&#237;a</span>
+          <span class="cdesc"><span style="width:7px;height:7px;background:#4ade80;border-radius:50%;display:inline-block"></span>Asistente virtual &#183; Academia Preludio</span>
+        </div>
+      </div>
+      <span class="ctag">&#127925; Asistente Musical IA</span>
+    </div>
+    <div class="msgs" id="msgs"></div>
+    <div class="iarea">
+      <div class="irow">
+        <textarea class="ibox" id="inp" placeholder="Escribe tu pregunta..." rows="1"></textarea>
+        <button class="ibtn" id="sbtn">&#9658;</button>
+      </div>
+      <div class="ihint">Enter para enviar &nbsp;&#183;&nbsp; <em>Shift+Enter</em> nueva l&#237;nea</div>
+    </div>
+  </main>
+</div>
+<script>
+var FAQ = {
+  instrumentos:{a:"&#127925; En Academia Preludio ofrecemos clases de:\n\n&#127929; <b>Piano y Teclado</b> - Cl&#225;sico, jazz y moderno\n&#127928; <b>Guitarra y Bajo</b> - Cl&#225;sica, el&#233;ctrica y flamenca\n&#127908; <b>Canto</b> - T&#233;cnica vocal, pop y l&#237;rico\n&#127931; <b>Viol&#237;n</b> - Iniciaci&#243;n y nivel avanzado\n&#129345; <b>Bater&#237;a</b> - Rock, jazz y ritmos\n&#127927; <b>Saxof&#243;n</b> - Jazz, pop y cl&#225;sico\n&#127926; <b>Solfeo y Lenguaje Musical</b>\n&#127917; <b>Teatro Musical</b> - A partir de 8 a&#241;os\n\n&#191;Te interesa alguno en concreto?",c:["precios","prueba","matricula"]},
+  precios:{a:"&#128182; Tarifas para el curso 2024-2025:\n\n&#127807; <b>Jard&#237;n Musical</b> (3-5 a&#241;os): <b>30 &#8364;/mes</b>\n&#127925; <b>Instrumento individual 30 min</b>: <b>40 &#8364;/mes</b>\n&#8987;&#65039; <b>Clase individual 45 min</b>: <b>55 &#8364;/mes</b>\n&#128336; <b>Clase individual 1 hora</b>: <b>65 &#8364;/mes</b>\n&#128101; <b>Clase grupal</b> (m&#225;x. 4): <b>28 &#8364;/mes</b>\n\n&#128221; Matr&#237;cula: <b>20 &#8364;/alumno</b> &#183; Descuentos para hermanos.",c:["ninos","prueba","matricula"]},
+  ninos:{a:"&#128103; Los m&#225;s peque&#241;os son bienvenidos desde los 3 a&#241;os!\n\n&#127807; <b>Jard&#237;n Musical</b> (3-5 a&#241;os) - 30 &#8364;/mes\n&#127926; <b>Iniciaci&#243;n Musical</b> (5-7 a&#241;os)\n&#127929; <b>Instrumento individual</b> (desde 6 a&#241;os)\n&#127917; <b>Teatro Musical</b> (desde 8 a&#241;os)\n\nGrupos m&#225;x. 6 ni&#241;os para atenci&#243;n personalizada.",c:["precios","matricula","profesores"]},
+  matricula:{a:"&#128203; El proceso de matr&#237;cula es muy sencillo:\n\n1&#65039;&#8419; Cont&#225;ctanos por tel&#233;fono, email o aqu&#237;\n2&#65039;&#8419; Te asignamos una <b>clase de prueba gratuita</b>\n3&#65039;&#8419; Eleg&#237;s horario y profesor juntos\n4&#65039;&#8419; Pago de matr&#237;cula (<b>20 &#8364;</b>)\n5&#65039;&#8419; &#161;A hacer m&#250;sica!\n\n&#128231; info@academiapreludio.com\n&#128205; C/ Juan Bravo, 62 1&#186;B &#183; Madrid",c:["prueba","precios","ubicacion"]},
+  prueba:{a:"&#127873; Ofrecemos una <b>clase de prueba gratuita y sin compromiso</b>.\n\nEs la mejor forma de conocer al profesor y sentir si Preludio encaja contigo.\n\nNecesitamos:\n&#9989; Tu nombre\n&#9989; El instrumento de inter&#233;s\n&#9989; Tu disponibilidad horaria\n\n&#128231; info@academiapreludio.com",c:["matricula","ubicacion","precios"]},
+  profesores:{a:"&#127885; Todos nuestros profesores son <b>m&#250;sicos profesionales en activo</b> con titulaci&#243;n superior.\n\n&#9989; Formaci&#243;n en conservatorio o escuelas de referencia\n&#9989; Metodolog&#237;a <b>Berklee</b> adaptada a cada nivel\n&#9989; Evaluaci&#243;n continua con informes a familias\n&#9989; Participaci&#243;n en conciertos junto a los alumnos\n&#9989; Formaci&#243;n pedag&#243;gica espec&#237;fica",c:["metodologia","instrumentos","prueba"]},
+  ubicacion:{a:"&#128205; Nos encontramos en el barrio de Salamanca:\n\n&#127979; <b>C/ Juan Bravo, 62 1&#186;B &#183; 28006 Madrid</b>\nMetro: Pr&#237;ncipe de Vergara o Goya\n\n&#128336; <b>Horarios:</b>\n&#183; Lunes a viernes: 10:00 - 21:00 h\n&#183; S&#225;bados: 10:00 - 14:00 h\n\n&#128231; info@academiapreludio.com",c:["matricula","prueba","precios"]},
+  metodologia:{a:"&#127891; Aplicamos la <b>metodolog&#237;a Berklee</b>, adaptada a todos los niveles:\n\n&#127925; Aprendizaje <b>pr&#225;ctico</b> desde el primer d&#237;a\n&#127919; Objetivos <b>personalizados</b> para cada alumno\n&#127918; <b>Gamificaci&#243;n</b>: retos, logros y proyectos musicales\n&#127917; <b>Proyectos colectivos</b>: ensambles y conciertos\n&#128202; <b>Evaluaci&#243;n continua</b> con informes a familias",c:["profesores","instrumentos","prueba"]},
+  adultos:{a:"&#128588; &#161;Nunca es tarde para aprender m&#250;sica!\n\n&#127919; Clases 100% individuales y adaptadas a tu ritmo\n&#8987;&#65039; Horarios flexibles: ma&#241;ana, tarde y noche\n&#127925; Repertorio elegido por ti\n&#129488; Sin presi&#243;n ni ex&#225;menes obligatorios\n&#128200; Progreso visible desde la primera semana",c:["instrumentos","precios","prueba"]},
+  conciertos:{a:"&#127917; &#161;Actuar en p&#250;blico es parte esencial del aprendizaje!\n\n&#127914; <b>Audiciones trimestrales</b> para todos los alumnos\n&#127908; <b>Concierto de fin de curso</b> en sala con aforo\n&#128101; <b>Ensambles y grupos de c&#225;mara</b> para alumnos avanzados\n&#127942; Preparaci&#243;n para <b>concursos</b> y pruebas de conservatorio",c:["metodologia","profesores","matricula"]}
+};
+
+var LABELS = {
+  instrumentos:"&#127925; Instrumentos",
+  precios:"&#128182; Tarifas",
+  ninos:"&#128103; Ni&#241;os",
+  matricula:"&#128203; Matr&#237;cula",
+  prueba:"&#127873; Clase de prueba",
+  profesores:"&#127885; Profesores",
+  ubicacion:"&#128205; Ubicaci&#243;n",
+  metodologia:"&#127891; Metodolog&#237;a",
+  adultos:"&#128588; Adultos",
+  conciertos:"&#127917; Conciertos"
+};
+
+var KW = {
+  instrumentos:["instrumento","piano","guitarra","violin","canto","bateria","saxofon","solfeo","teatro","bajo"],
+  precios:["precio","coste","cuanto","tarifa","mensualidad","cuestan","pagar","euro","dinero"],
+  ninos:["nino","nina","niños","infantil","jardin","pequeno","hijo","3 ano","4 ano"],
+  matricula:["matriculo","matricular","apuntar","inscribir","empezar","inicio"],
+  prueba:["prueba","gratuita","gratis","trial","probar","primera clase"],
+  profesores:["profesor","profesores","docente","titulad","quien da"],
+  ubicacion:["donde","ubicacion","direccion","calle","horario","abierto","madrid"],
+  metodologia:["metodolog","metodo","berklee","como ensen","enfoque"],
+  adultos:["adulto","mayor edad","principiante","cero","sin experiencia"],
+  conciertos:["concierto","audicion","actuacion","escenario","recital"]
+};
+
+function norm(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");}
+
+function matchKey(text){
+  var t=norm(text);
+  for(var k in KW){
+    for(var i=0;i<KW[k].length;i++){
+      if(t.indexOf(norm(KW[k][i]))!==-1) return k;
+    }
+  }
+  return null;
+}
+
+var msgsEl=document.getElementById("msgs");
+var inp=document.getElementById("inp");
+var sbtn=document.getElementById("sbtn");
+var busy=false;
+
+function ts(){var d=new Date();return d.getHours()+":"+(d.getMinutes()<10?"0":"")+d.getMinutes();}
+function scrollEnd(){msgsEl.scrollTop=msgsEl.scrollHeight;}
+
+function addUser(text){
+  var r=document.createElement("div");
+  r.className="mrow usr";
+  r.innerHTML='<div class="mav">T&#250;</div><div class="mbody"><div class="bbl">'+text.replace(/</g,"&lt;").replace(/\n/g,"<br>")+'</div><div class="mmeta">'+ts()+'</div></div>';
+  msgsEl.appendChild(r);
+  scrollEnd();
+}
+
+function makeChipRow(keys){
+  var cr=document.createElement("div");
+  cr.className="chrow";
+  keys.forEach(function(k){
+    var ch=document.createElement("span");
+    ch.className="chip";
+    ch.innerHTML=LABELS[k]||k;
+    (function(key){
+      ch.addEventListener("click",function(){
+        cr.parentNode&&cr.parentNode.removeChild(cr);
+        go(key);
+      });
+    })(k);
+    cr.appendChild(ch);
+  });
+  return cr;
+}
+
+function addBot(text,chipKeys){
+  var r=document.createElement("div");
+  r.className="mrow bot";
+  r.innerHTML='<div class="mav">&#127932;</div><div class="mbody"><div class="bbl">'+text.replace(/\n/g,"<br>")+'</div><div class="mmeta">'+ts()+'</div></div>';
+  msgsEl.appendChild(r);
+  if(chipKeys&&chipKeys.length){
+    msgsEl.appendChild(makeChipRow(chipKeys));
+  }
+  scrollEnd();
+}
+
+function showTyping(){
+  var r=document.createElement("div");r.className="tyrow";r.id="ty";
+  r.innerHTML='<div class="mav" style="width:32px;height:32px;border-radius:50%;background:var(--bur);color:var(--oro);display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0">&#127932;</div><div class="tybbl"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>';
+  msgsEl.appendChild(r);scrollEnd();
+}
+function hideTyping(){var el=document.getElementById("ty");if(el)el.parentNode.removeChild(el);}
+
+function setActive(key){
+  document.querySelectorAll(".tb").forEach(function(b){b.classList.remove("on");});
+  var b=document.querySelector(".tb[data-q='"+key+"']");
+  if(b)b.classList.add("on");
+}
+
+function go(key){
+  if(busy)return;
+  busy=true;
+  var wc=document.getElementById("wc");
+  if(wc)wc.parentNode.removeChild(wc);
+  addUser(LABELS[key]||key);
+  setActive(key);
+  showTyping();
+  setTimeout(function(){
+    hideTyping();
+    var f=FAQ[key];
+    addBot(f.a,f.c);
+    busy=false;
+  },700+Math.floor(Math.random()*500));
+}
+
+function goText(text){
+  if(busy||!text.trim())return;
+  busy=true;
+  document.querySelectorAll(".tb").forEach(function(b){b.classList.remove("on");});
+  var wc=document.getElementById("wc");
+  if(wc)wc.parentNode.removeChild(wc);
+  addUser(text);
+  showTyping();
+  setTimeout(function(){
+    hideTyping();
+    var k=matchKey(text);
+    if(k){addBot(FAQ[k].a,FAQ[k].c);setActive(k);}
+    else{addBot("&#127932; Gracias por tu mensaje. Puedo ayudarte con nuestros <b>cursos</b>, <b>precios</b>, <b>profesores</b> o <b>matr&#237;cula</b>. &#191;Qu&#233; te gustar&#237;a saber?",["instrumentos","precios","prueba","ubicacion"]);}
+    busy=false;
+  },700+Math.floor(Math.random()*500));
+}
+
+// Sidebar buttons
+document.querySelectorAll(".tb").forEach(function(btn){
+  btn.addEventListener("click",function(){go(btn.getAttribute("data-q"));});
+});
+
+// Input
+sbtn.addEventListener("click",function(){
+  var t=inp.value.trim();
+  if(!t)return;
+  inp.value="";inp.style.height="auto";
+  goText(t);
+});
+inp.addEventListener("keydown",function(e){
+  if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sbtn.click();}
+});
+inp.addEventListener("input",function(){
+  inp.style.height="auto";
+  inp.style.height=Math.min(inp.scrollHeight,120)+"px";
+});
+
+// Welcome
+(function(){
+  var d=document.createElement("div");d.className="dvdr";d.textContent="Hoy";
+  msgsEl.appendChild(d);
+  var r=document.createElement("div");r.className="mrow bot";
+  r.innerHTML='<div class="mav">&#127932;</div><div class="mbody"><div class="bbl">&#128075; Hola! Soy <b>Armon&#237;a</b>, la asistente virtual de <b>Academia Preludio</b>.<br><br>Puedo resolver tus dudas sobre cursos, instrumentos, precios y matr&#237;cula.<br>Elige un tema a la izquierda o esc&#237;beme directamente. &#127925;</div><div class="mmeta">'+ts()+'</div></div>';
+  msgsEl.appendChild(r);
+  var cr=makeChipRow(["instrumentos","precios","ninos","prueba","matricula"]);
+  cr.id="wc";
+  msgsEl.appendChild(cr);
+})();
+</script>
+</body>
+</html>
